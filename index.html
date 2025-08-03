@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAII | 个人主页</title>
+    <link rel="stylesheet" href="global.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .avatar-section {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .avatar:hover {
+            transform: scale(1.03);
+        }
+
+        .name {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .bio {
+            background: #fff;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .bio p {
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                align-items: center;
+            }
+
+            .avatar {
+                width: 220px;
+                height: 220px;
+            }
+
+            .bio {
+                padding: 2.5rem;
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 1rem;
+            }
+
+            .name {
+                font-size: 1.8rem;
+            }
+
+            .title {
+                font-size: 1.1rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        a{
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#home" class="active">主页</a></li>
+            <li><a href="archive.html">文章</a></li>
+            <li><a href="index.html#about">关于</a></li>
+            <li><a href="index.html#contact">联系</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="avatar-section fade-in" id="home">
+            <img src="resources/avatar.jpg" alt="你的头像" class="avatar">
+            <h1 class="name">MAII</h1>
+            <p class="title">麻衣，一个技术和物理爱好者。</p>
+        </section>
+
+        <section class="bio fade-in" id="about">
+            <h2>关于我</h2>
+            <p>你好，我是MAII，又称麻衣。</p>
+            <p>喜欢技术、喜欢物理，喜欢胡思乱想还有很多杂七杂八的内容。</p>
+            <p>同时也在不断探索新的兴趣和爱好，希望能与志同道合的人一起分享和学习。</p>
+        </section>
+
+        <section class="bio fade-in" id="contact">
+            <h2>联系我</h2>
+            <p>Mail: maii_wzy@163.com</p>
+            <p>Github: <a href="https://github.com/TakunMaii" target="_blank">TakunMaii</a></p>
+            <p>QQ: 2308562622</p>
+        </section>
+    </main>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
